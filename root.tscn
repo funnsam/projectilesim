@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3su0cxevy1yd"]
 
+[ext_resource type="Texture2D" uid="uid://dsvupq706lbw0" path="res://grid.png" id="1_28aoi"]
 [ext_resource type="Script" uid="uid://dcgue7ue2ma33" path="res://robot.gd" id="1_pq8q7"]
 [ext_resource type="PackedScene" uid="uid://bundcl3aju80s" path="res://ball.tscn" id="2_pyidc"]
 [ext_resource type="Script" uid="uid://dglqoo0fjemgb" path="res://camera_3d.gd" id="3_vvh5c"]
@@ -7,7 +8,10 @@
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_exgu4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3aqnn"]
-albedo_color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+albedo_texture = ExtResource("1_28aoi")
+uv1_scale = Vector3(25, 25, 25)
+uv1_offset = Vector3(12.5, 12.5, 12.5)
+texture_filter = 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rv4g8"]
 
@@ -19,16 +23,16 @@ size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fe4wa"]
 transparency = 1
-albedo_color = Color(1, 1, 1, 0.1882353)
+albedo_color = Color(1.347661e-06, 0.69618416, 0.34701067, 0.41568628)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4jxf"]
-size = Vector3(0.6, 0.1, 0.6)
+size = Vector3(0.3, 0.3, 0.3)
 
-[sub_resource type="SystemFont" id="SystemFont_tf2cl"]
-font_names = PackedStringArray("Monospace")
+[sub_resource type="SystemFont" id="SystemFont_x3m55"]
+font_names = PackedStringArray("Cascadia Mono", "FiraCode Nerd Font", "Courier New", "Consolas", "Monospace")
 
 [sub_resource type="LabelSettings" id="LabelSettings_exgu4"]
-font = SubResource("SystemFont_tf2cl")
+font = SubResource("SystemFont_x3m55")
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
@@ -40,7 +44,7 @@ outline_color = Color(0, 0, 0, 1)
 shape = SubResource("WorldBoundaryShape3D_exgu4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2006939891]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.07730961, 0.043519974, 0.024505615)
 material_override = SubResource("StandardMaterial3D_3aqnn")
 mesh = SubResource("PlaneMesh_rv4g8")
 
@@ -66,7 +70,7 @@ material_override = SubResource("StandardMaterial3D_fe4wa")
 mesh = SubResource("BoxMesh_g4jxf")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=260179026]
-transform = Transform3D(1, 0, 0, 0, 0.28780058, 0.95769036, 0, -0.95769036, 0.28780058, -1.702095, 7.9609656, -2.2082691)
+transform = Transform3D(1, 0, 0, 0, 0.50350344, 0.86399317, 0, -0.86399317, 0.50350344, -1.702095, 7.9609656, 3.0695844)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=413584160]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 4.9343834, 2.8910012)
@@ -74,29 +78,55 @@ script = ExtResource("3_vvh5c")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1891659478]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1930168840]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=121800878]
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="vx" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1214475160]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VBoxContainer" unique_id=1381415459]
 layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1785978350]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "vx"
+
+[node name="vx" type="SpinBox" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1214475160]
+layout_mode = 2
+size_flags_horizontal = 3
 min_value = -100.0
+step = 0.0
 allow_greater = true
 allow_lesser = true
+suffix = "m/s"
+custom_arrow_step = 1.0
 
-[node name="vy" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1215850475]
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1405291683]
+layout_mode = 2
+text = "vy"
+
+[node name="vy" type="SpinBox" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1215850475]
 layout_mode = 2
 min_value = -100.0
+step = 0.0
 allow_greater = true
 allow_lesser = true
+suffix = "m/s"
+custom_arrow_step = 1.0
 
-[node name="in_angle" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1306658644]
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1587068015]
+layout_mode = 2
+text = "in θ"
+
+[node name="in_angle" type="SpinBox" parent="CanvasLayer/VBoxContainer/GridContainer" unique_id=1306658644]
 layout_mode = 2
 min_value = -90.0
 max_value = 90.0
-value = 5.0
+step = 0.0
+value = -15.0
 allow_greater = true
 allow_lesser = true
+suffix = "°"
 custom_arrow_step = 5.0
 
 [node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=709212668]

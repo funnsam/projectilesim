@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
-@onready var vx: SpinBox = $"../CanvasLayer/VBoxContainer/vx"
-@onready var vy: SpinBox = $"../CanvasLayer/VBoxContainer/vy"
-@onready var in_angle: SpinBox = $"../CanvasLayer/VBoxContainer/in_angle"
+@onready var vx: SpinBox = $"../CanvasLayer/VBoxContainer/GridContainer/vx"
+@onready var vy: SpinBox = $"../CanvasLayer/VBoxContainer/GridContainer/vy"
+@onready var in_angle: SpinBox = $"../CanvasLayer/VBoxContainer/GridContainer/in_angle"
 @onready var message: Label = $"../CanvasLayer/VBoxContainer/message"
 
 @onready var goal: StaticBody3D = $"../goal"
