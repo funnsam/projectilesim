@@ -81,15 +81,22 @@ offset_bottom = 40.0
 [node name="vx" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1214475160]
 layout_mode = 2
 min_value = -100.0
+allow_greater = true
+allow_lesser = true
 
 [node name="vy" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1215850475]
 layout_mode = 2
 min_value = -100.0
+allow_greater = true
+allow_lesser = true
 
 [node name="in_angle" type="SpinBox" parent="CanvasLayer/VBoxContainer" unique_id=1306658644]
 layout_mode = 2
+min_value = -90.0
 max_value = 90.0
 value = 5.0
+allow_greater = true
+allow_lesser = true
 custom_arrow_step = 5.0
 
 [node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=709212668]
