@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dcgue7ue2ma33" path="res://robot.gd" id="1_pq8q7"]
 [ext_resource type="PackedScene" uid="uid://bundcl3aju80s" path="res://ball.tscn" id="2_pyidc"]
 [ext_resource type="Script" uid="uid://dglqoo0fjemgb" path="res://camera_3d.gd" id="3_vvh5c"]
+[ext_resource type="Script" uid="uid://bs1fnlas01ne1" path="res://area_3d.gd" id="4_jnlp7"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_exgu4"]
 
@@ -28,6 +29,9 @@ albedo_color = Color(1.347661e-06, 0.69618416, 0.34701067, 0.41568628)
 [sub_resource type="BoxMesh" id="BoxMesh_g4jxf"]
 size = Vector3(0.3, 0.3, 0.3)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_exgu4"]
+size = Vector3(0.3, 0.3, 0.3)
+
 [sub_resource type="SystemFont" id="SystemFont_x3m55"]
 font_names = PackedStringArray("Cascadia Mono", "FiraCode Nerd Font", "Courier New", "Consolas", "Monospace")
 
@@ -44,7 +48,7 @@ outline_color = Color(0, 0, 0, 1)
 shape = SubResource("WorldBoundaryShape3D_exgu4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2006939891]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.07730961, 0.043519974, 0.024505615)
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.077, -0.1, 0.025)
 material_override = SubResource("StandardMaterial3D_3aqnn")
 mesh = SubResource("PlaneMesh_rv4g8")
 
@@ -64,10 +68,20 @@ mesh = SubResource("BoxMesh_exgu4")
 
 [node name="goal" type="StaticBody3D" parent="." unique_id=1144298593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_layer = 0
+collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="goal" unique_id=1781237214]
 material_override = SubResource("StandardMaterial3D_fe4wa")
 mesh = SubResource("BoxMesh_g4jxf")
+
+[node name="Area3D" type="Area3D" parent="goal" unique_id=1469020696]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_jnlp7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="goal/Area3D" unique_id=583255285]
+shape = SubResource("BoxShape3D_exgu4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=260179026]
 transform = Transform3D(1, 0, 0, 0, 0.50350344, 0.86399317, 0, -0.86399317, 0.50350344, -1.702095, 7.9609656, 3.0695844)
@@ -140,4 +154,5 @@ text = "message"
 label_settings = SubResource("LabelSettings_exgu4")
 
 [connection signal="input_event" from="StaticBody3D" to="robot" method="_on_gorund_input_event"]
+[connection signal="body_entered" from="goal/Area3D" to="goal/Area3D" method="_on_body_entered"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="robot" method="shoot"]
