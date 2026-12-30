@@ -63,4 +63,3 @@ func _on_gorund_input_event(camera: Node, event: InputEvent, event_position: Vec
     if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
         position.x = event_position.x
         position.z = event_position.z
-
